@@ -1,0 +1,45 @@
+name: 申请 Git 仓库只读权限
+description: 凭「风险审计产品」微信群内领取的一次性申请码，自助加入 dsh-bank-harness-org 只读研发组（plugin-developers）
+title: "[权限申请] "
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 安全提示（必读）
+        - 本申请页对公网可见，**请勿填写手机号、工号、身份证等任何个人隐私或行内敏感信息**。
+        - 默认将直接授权你**当前登录的 GitHub 账号**（确保用户名 100% 准确无拼写错误），授予主仓 `Read` 只读权限（`plugin-developers` 组）。
+        - 每 15 分钟自动审批一次；如仅填写邮箱未明确说明用途，系统会先在下方追问确认。
+  - type: input
+    id: invite_code
+    attributes:
+      label: 一次性申请码（必填）
+      description: 请填写从「风险审计产品」微信群领取的未使用申请码（核销后立即作废）
+      placeholder: "DSH-XXXX-XXXX"
+    validations:
+      required: true
+  - type: dropdown
+    id: intent
+    attributes:
+      label: 申请事项（必填）
+      description: 请确认是否申请加入 dsh-bank-harness-org 组织的 Git 仓库只读权限
+      options:
+        - "是，申请 Git 仓库只读权限（plugin-developers）"
+        - "仅登记邮箱（待系统追问确认）"
+    validations:
+      required: true
+  - type: input
+    id: target_email
+    attributes:
+      label: 接收邀请邮箱（选填，留空则直接授权当前 GitHub 账号）
+      description: 若希望用邮箱接收组织邀请请填写（公开可见，建议使用 GitHub 公开绑定邮箱或留空直接用当前账号）
+      placeholder: "留空即可（推荐直接授权当前 GitHub 账号）"
+    validations:
+      required: false
+  - type: input
+    id: group_note
+    attributes:
+      label: 所属业务方向 / 昵称（选填，勿填隐私）
+      placeholder: "如：风险审计产品 - 张三"
+    validations:
+      required: false
